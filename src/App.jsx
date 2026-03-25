@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, useState } from "react";
 const FIELD_ORDER = [
   ["✅ ACCEPTANCE RATE (All)", "acceptanceRateAll"],
   ["📝 Data taken from Class of", "dataClassOf"],
-  ["🔭 SAT/ACT Policy", "satActPolicy"],
   ["📊 SAT Range", "satRange"],
   ["🔭 Obs 1", "admissionsObs1"],
   ["🔭 Obs 2", "admissionsObs2"],
@@ -53,7 +52,6 @@ const DEFAULT_RECORD = {
   sourceLinks: [],
   acceptanceRateAll: "Missing",
   dataClassOf: "Missing",
-  satActPolicy: "Missing",
   satRange: "Missing",
   admissionsObs1: "Missing",
   admissionsObs2: "Missing",
@@ -948,11 +946,6 @@ function confidenceFromProfile(profile) {
   return Math.min(84, confidence);
 }
 
-function inferPolicyFromAidModel(profile) {
-  if (profile.aidModel === "need-blind-full-need-met") return "Confirm current SAT/ACT policy and admissions round structure from the latest official cycle";
-  return "Confirm whether testing is required, optional, or blind in the current cycle";
-}
-
 function genericSubjectiveAnalysis(profile) {
   const community = communityScore(profile);
   const internationalCommunity = internationalCommunityScore(profile);
@@ -1067,7 +1060,6 @@ function buildGenericRecord(profile) {
     sourceLinks: buildGenericSourceLinks(profile),
     acceptanceRateAll: "Data to be added",
     dataClassOf: "Curated record",
-    satActPolicy: inferPolicyFromAidModel(profile),
     satRange: "Data to be added",
     admissionsObs1: profile.summary,
     admissionsObs2: "This record is part of the embedded university list.",
@@ -1132,7 +1124,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "41%",
     dataClassOf: "Fall 2025 official facts and current admissions pages",
-    satActPolicy: "Test-optional through the 2028–29 academic year",
     satRange: "1280–1470",
     admissionsObs1: "UW–Madison’s official facts page reports 73,912 applicants, 30,167 admitted students, and 8,495 enrolled new freshmen in Fall 2025.",
     admissionsObs2: "The university uses an Early Action track and a Regular Decision track for first-year applicants.",
@@ -1160,7 +1151,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["41% admit rate", "37,198 undergraduates", "Test-optional through 2028–29", "3,782 international undergraduates"],
     sourceMap: {
       acceptanceRateAll: "Niche + official applicant counts",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official admissions pages reviewed",
       duolingoAccepted: "Official admissions pages reviewed",
@@ -1179,7 +1169,6 @@ const DETAILED_OVERRIDES = {
     },
     fieldEvidence: {
       acceptanceRateAll: ["UW–Madison’s official facts page reports 73,912 applicants and 30,167 admitted freshmen in Fall 2025, which is about 40.8%.", "Niche’s current page rounds the school to roughly the low-40% range."],
-      satActPolicy: ["UW–Madison’s freshman admissions pages say the university is test-optional through the 2028–29 academic year."],
       regularDeadline: ["UW–Madison’s public admissions pages list November 1 for Early Action and January 15 for Regular Decision."],
       feeWaiver: ["UW–Madison’s required-materials and apply-as-a-freshman pages list an $80 application fee; a broad waiver policy was not prominently stated in the reviewed undergraduate materials."],
       totalUndergraduateStudents: ["UW–Madison’s official facts page lists 37,198 undergraduates in Fall 2025."],
@@ -1209,7 +1198,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "About 4.6%",
     dataClassOf: "Class of 2029 ED and RD official statistics; Fall 2025 profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional for students applying for fall 2025, 2026, and 2027 entry",
     satRange: "1510–1560",
     admissionsObs1: "The official ED and RD statistics for the Class of 2029 imply an overall admit rate of about 4.6% when combined.",
     admissionsObs2: "Vanderbilt offers ED only I, Early Decision II, and Regular Decision.",
@@ -1237,7 +1225,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["~4.6% combined admit rate", "1510–1560 SAT range", "8:1 student-faculty ratio", "7,366 undergraduates"],
     sourceMap: {
       acceptanceRateAll: "Official derived from ED and RD stats",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official undergraduate pages reviewed",
       duolingoAccepted: "Official undergraduate pages reviewed",
@@ -1286,7 +1273,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "18.6%",
     dataClassOf: "Class of 2028 profile and current aid pages reviewed in March 2026",
-    satActPolicy: "Test-optional",
     satRange: "SAT combined average 1488 among submitters; the reviewed public class profile snippet did not expose a formal middle-50% combined range on the same page",
     admissionsObs1: "Vassar’s official Class of 2028 profile reports 665 students in the class and 12,447 applications.",
     admissionsObs2: "Vassar offers Early Decision I, Early Decision II, and Regular Decision.",
@@ -1314,7 +1300,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["18.6% admit rate", "18.2% international in Class of 2028", "$65 fee with broad waiver paths", "Need-only financial aid"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official class profile reviewed",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1361,7 +1346,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "17.6%",
     dataClassOf: "Class of 2029 profile and 2025–26 CDS / costs pages",
-    satActPolicy: "Test-optional for applicants seeking entry in Fall 2026",
     satRange: "1450–1510",
     admissionsObs1: "W&L’s Class of 2029 profile reports a 17.6% acceptance rate.",
     admissionsObs2: "W&L offers Early Decision I, Early Decision II, and Regular Decision.",
@@ -1389,7 +1373,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["17.6% admit rate", "1450–1510 SAT range", "9% international in Class of 2029", "Johnson Scholarship worth over $89,000/year plus summer funding"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official international pages reviewed",
       duolingoAccepted: "Official international pages reviewed",
@@ -1409,7 +1392,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["W&L’s Class of 2029 profile reports a 17.6% acceptance rate."],
       satRange: ["W&L’s Class of 2029 profile reports a 1450–1510 middle-50% SAT range for submitting enrollees."],
-      satActPolicy: ["W&L’s test-optional policy page says the policy is extended for applicants seeking entry in Fall 2026."],
       regularDeadline: ["W&L’s 2025–26 CDS and admissions pages indicate November 1 for ED I and January 1 for ED II / Regular Decision."],
       feeWaiver: ["W&L’s apply and early-decision pages say some applicants may qualify to have their Common App or Coalition fee waived."],
       internationalStudents: ["W&L’s Class of 2029 profile lists 9% international students."],
@@ -1438,7 +1420,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "4.8%",
     dataClassOf: "Class of 2029 profile and 2026–27 cost pages",
-    satActPolicy: "Test-flexible: applicants must submit ACT, SAT, AP, or IB results",
     satRange: "Middle 80% SAT ERW 680–790 and SAT Math 690–800",
     admissionsObs1: "Yale uses Single-Choice Early Action and Regular Decision.",
     admissionsObs2: "Yale’s Class of 2029 profile reports a 4.8% rate of admission and 1,640 enrolled first-year students.",
@@ -1466,7 +1447,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["4.8% admit rate", "Test-flexible with ACT/SAT/AP/IB", "$72,500 tuition in 2026–27", "100% demonstrated need met"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1485,7 +1465,6 @@ const DETAILED_OVERRIDES = {
     },
     fieldEvidence: {
       acceptanceRateAll: ["Yale’s Class of 2029 profile reports a 4.8% rate of admission."],
-      satActPolicy: ["Yale’s standardized-testing page says first-year applicants must submit one or more of ACT, SAT, AP, or IB results under Yale’s test-flexible policy."],
       satRange: ["Yale’s What Yale Looks For page lists the middle 80% SAT ERW range as 680–790 and SAT Math as 690–800."],
       regularDeadline: ["Yale’s timelines page lists November 1 for Single-Choice Early Action and January 2 for Regular Decision."],
       englishProficiencyScore: ["Yale’s standardized-testing and international-students pages say non-native English speakers without two years of English-medium secondary schooling must submit an English proficiency test; Yale’s most competitive applicants typically present TOEFL 100+, IELTS 7+, Cambridge 185+, and DET 120+."],
@@ -1515,7 +1494,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "4.6%",
     dataClassOf: "CDS 2024–25 and Class of 2028 profile pages reviewed in March 2026",
-    satActPolicy: "Test-optional",
     satRange: "1510–1560",
     admissionsObs1: "UChicago offers Early Action, Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "The 2024–25 CDS implies 42,831 first-year applicants and 1,955 admits, which is about a 4.6% admit rate for that cycle.",
@@ -1543,7 +1521,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["4.6% admit rate", "1510–1560 SAT range", "7,519 undergraduates", "No app fee if applying for need-based aid"],
     sourceMap: {
       acceptanceRateAll: "Official CDS",
-      satActPolicy: "Official",
       satRange: "Official CDS",
       englishProficiencyScore: "Official admissions pages reviewed",
       duolingoAccepted: "Official admissions pages reviewed",
@@ -1591,7 +1568,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "92%",
     dataClassOf: "Current freshman and international-admissions pages reviewed in March 2026",
-    satActPolicy: "Test-optional through the 2028–29 academic year",
     satRange: "1090–1290",
     admissionsObs1: "UK uses an Early Action track and a Regular Decision track for freshmen.",
     admissionsObs2: "Selective majors and programs may have additional readiness requirements even though the university itself is broadly test-optional.",
@@ -1619,7 +1595,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["92% admit rate", "Test-optional through 2028–29", "17:1 student-faculty ratio", "Early Action track"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1638,7 +1613,6 @@ const DETAILED_OVERRIDES = {
     },
     fieldEvidence: {
       acceptanceRateAll: ["Niche’s current admissions page lists the University of Kentucky at a 92% acceptance rate."],
-      satActPolicy: ["UK’s freshman admissions pages say the university is test-optional through the 2028–29 academic year."],
       regularDeadline: ["UK’s freshman application pages list December 1 for Early Action and February 15 for Regular Decision."],
       englishProficiencyScore: ["UK’s international admission requirements page lists TOEFL 71, IELTS 6.0, and Duolingo 105 as accepted thresholds."],
       totalUndergraduateStudents: ["UK’s 2025 enrollment news says preliminary fall enrollment included nearly 28,000 undergraduates."],
@@ -1667,7 +1641,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "18%",
     dataClassOf: "Fall 2025 applicant data and 2025–26 cost pages",
-    satActPolicy: "Required for Fall 2026",
     satRange: "1360–1480",
     admissionsObs1: "The University of Miami once again requires standardized test scores for Fall 2026 first-year applicants.",
     admissionsObs2: "UM’s class profile reports 58,139 completed applications and 10,205 admitted students in Fall 2025, which it rounds to an 18% admission rate.",
@@ -1695,7 +1668,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["18% admit rate", "1360–1480 SAT range", "Fall 2026 testing required", "International students eligible for merit and need-based aid"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1715,7 +1687,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["UM’s class profile reports 58,139 completed applications, 10,205 admitted students, and an 18% admission rate for Fall 2025."],
       satRange: ["UM’s class profile lists a 1360–1480 middle-50% SAT range."],
-      satActPolicy: ["UM’s testing policy page says the university will once again require standardized test scores for Fall 2026."],
       regularDeadline: ["UM’s public admissions structure uses November 1 for early plans and January 1 for Regular Decision."],
       englishProficiencyScore: ["UM’s English proficiency page says applicants must submit official TOEFL, IELTS, or DET results during the application process when required."],
       totalUndergraduateStudents: ["UM’s About Us page states there are approximately 12,000+ full-time, degree-seeking undergraduates."],
@@ -1744,7 +1715,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "9%",
     dataClassOf: "Class of 2029 applicant pool and current aid pages",
-    satActPolicy: "Test-optional through the 2026–27 school year",
     satRange: "1460–1540",
     admissionsObs1: "Notre Dame uses Restrictive Early Action and Regular Decision.",
     admissionsObs2: "The apply page reports 35,403 applications and a 9% admit rate for the Class of 2029.",
@@ -1772,7 +1742,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["9% admit rate", "1460–1540 SAT range", "Need-blind for internationals", "8% international in Class of 2029"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1792,7 +1761,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Notre Dame’s apply page lists 35,403 applications and a 9% admit rate for the Class of 2029."],
       satRange: ["Notre Dame’s Class of 2029 enrolled-student profile lists a 1460–1540 SAT middle 50%."],
-      satActPolicy: ["Notre Dame’s evaluation-criteria and application-overview pages state that the university is test-optional through at least the 2026–27 school year."],
       regularDeadline: ["Notre Dame’s application-overview and international-application pages list November 1 for Restrictive Early Action and January 2 for Regular Decision."],
       englishProficiencyScore: ["Notre Dame’s international-applicants pages strongly recommend TOEFL 100+, IELTS 7.5+, Duolingo 125+, and PTE 70."],
       internationalStudents: ["Notre Dame’s Class of 2029 enrolled-student profile lists 8% international students."],
@@ -1822,7 +1790,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "5%",
     dataClassOf: "Class of 2029 admissions facts and 2025–26 cost pages",
-    satActPolicy: "Required for the 2025–26 application cycle, with hardship-based testing waivers available",
     satRange: "1510–1560",
     admissionsObs1: "Penn offers Early Decision and Regular Decision.",
     admissionsObs2: "Penn’s official facts page reports 72,544 applications and 3,570 offers of admission for the Class of 2029.",
@@ -1850,7 +1817,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["5% admit rate", "1510–1560 SAT range", "6:1 student-faculty ratio", "15% international by home address"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1870,7 +1836,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Penn’s official facts page reports 72,544 applications and 3,570 offers of admission for the Class of 2029, or 5%."],
       satRange: ["Penn’s incoming class profile lists a 1510–1560 SAT range for enrolled students who submitted scores."],
-      satActPolicy: ["Penn’s testing page says SAT or ACT is required for the 2025–26 admissions cycle, with a hardship-based testing waiver available."],
       regularDeadline: ["Penn’s first-year-applicants page lists November 1 for Early Decision and January 5 for Regular Decision."],
       englishProficiencyScore: ["Penn’s international-applicants page says applicants who do not meet the English-language criteria must submit TOEFL, IELTS, or Duolingo, and Penn’s FAQ says competitive applicants tend to have IELTS 7+ and Duolingo 130+."],
       totalUndergraduateStudents: ["Penn’s official facts page lists 9,962 full-time and 509 part-time undergraduates."],
@@ -1900,7 +1865,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "24%",
     dataClassOf: "Class of 2029 profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1300–1460",
     admissionsObs1: "Skidmore welcomed 692 first-year students in the Class of 2029, selected from over 12,200 applicants.",
     admissionsObs2: "Skidmore does not charge an application fee.",
@@ -1928,7 +1892,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["24% admit rate", "1300–1460 SAT range", "8:1 student-faculty ratio", "No application fee"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -1975,7 +1938,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "4%",
     dataClassOf: "Current first-year policy for the Class of 2030; most recent official published score profile from the Class of 2028",
-    satActPolicy: "Required",
     satRange: "1510–1570",
     admissionsObs1: "Stanford remained test-optional for students applying in fall 2024 for admission to the Class of 2029, but resumed requiring SAT or ACT for students applying in fall 2025 for admission to the Class of 2030.",
     admissionsObs2: "Stanford uses Restrictive Early Action rather than Early Decision.",
@@ -2003,7 +1965,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["4% admit rate", "1510–1570 SAT range", "7,289 undergraduates", "Full-need aid for admitted students"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official admissions pages reviewed",
       duolingoAccepted: "Official admissions pages reviewed",
@@ -2022,7 +1983,6 @@ const DETAILED_OVERRIDES = {
     },
     fieldEvidence: {
       acceptanceRateAll: ["Niche’s current public admissions page lists Stanford at a 4% acceptance rate."],
-      satActPolicy: ["Stanford’s official testing policy says SAT or ACT became required again for students applying in fall 2025 for admission to the Class of 2030."],
       satRange: ["Stanford’s official testing page reports a 1510–1570 middle-50% SAT range for students in the Class of 2028 who submitted scores."],
       regularDeadline: ["Stanford’s first-year deadlines page lists November 1 for Restrictive Early Action and January 5 for Regular Decision."],
       feeWaiver: ["Stanford’s first-year fee page says the application fee is $100 or fee waiver.", "The same page says Stanford does not issue CSS Profile fee payment codes and international students who cannot afford CSS may submit ISAFA instead."],
@@ -2052,7 +2012,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "86%",
     dataClassOf: "Current public admissions pages and 2026–27 tuition pages",
-    satActPolicy: "Considered but not required / test-optional",
     satRange: "1090–1290",
     admissionsObs1: "Stetson’s public pages emphasize a personalized admissions process and a smaller community feel rather than extreme selectivity.",
     admissionsObs2: "Current public admissions pages reviewed do not prominently advertise a standard undergraduate application fee.",
@@ -2080,7 +2039,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["86% admit rate", "1090–1290 SAT range", "English minimums published", "$84,242 total on-campus budget"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Niche + official admissions materials reviewed",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2127,7 +2085,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "7.4%",
     dataClassOf: "Class of 2029 admissions news and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1460–1560",
     admissionsObs1: "Swarthmore admitted 965 students to the Class of 2029 out of 12,995 applicants, implying about a 7.4% acceptance rate.",
     admissionsObs2: "Swarthmore offers Early Decision I, Early Decision II, and Regular Decision.",
@@ -2155,7 +2112,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["7.4% admit rate", "1460–1560 SAT range", "8:1 student-faculty ratio", "Loan-free aid for admitted internationals"],
     sourceMap: {
       acceptanceRateAll: "Official + Niche",
-      satActPolicy: "Official + Niche",
       satRange: "Niche",
       englishProficiencyScore: "Official admissions pages reviewed",
       duolingoAccepted: "Official admissions pages reviewed",
@@ -2203,7 +2159,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "10.8%",
     dataClassOf: "Class of 2029 profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1470–1560",
     admissionsObs1: "Tufts’ official Class of 2029 profile reports 33,415 first-year applications and 3,613 offers of admission.",
     admissionsObs2: "Tufts offers Early Decision I, Early Decision II, and Regular Decision.",
@@ -2231,7 +2186,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["10.8% admit rate", "1470–1560 SAT range", "10:1 student-faculty ratio", "$100,682 international COA"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2281,7 +2235,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "26.8%",
     dataClassOf: "2025 admitted class profile and 2026–27 tuition pages",
-    satActPolicy: "Test-free through the 2025–2026 application cycle; SAT and ACT not accepted",
     satRange: "Not applicable — SAT/ACT scores are not used in admission for the current test-free cycle",
     admissionsObs1: "Pitzer’s admitted class profile reports 988 students in the admitted class as of July 7, 2025 and an acceptance rate of 26.8%.",
     admissionsObs2: "Pitzer offers Early Decision I, Early Decision II, and Regular Decision.",
@@ -2309,7 +2262,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["26.8% admit rate", "Test-free cycle", "10:1 student-faculty ratio", "No SAT range by design"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2328,7 +2280,6 @@ const DETAILED_OVERRIDES = {
     },
     fieldEvidence: {
       acceptanceRateAll: ["Pitzer’s 2025 admitted class profile lists a 26.8% acceptance rate."],
-      satActPolicy: ["Pitzer’s first-year and test-free policy pages state that SAT and ACT scores are not accepted in the current test-free cycle."],
       satRange: ["Pitzer does not use SAT/ACT scores in admission for the current cycle, so a SAT range is not published for current applicants."],
       englishProficiencyScore: ["Pitzer’s international-applicants page lists IELTS 7.5, Duolingo 135, and TOEFL iBT 105 for the older TOEFL format referenced on the page."],
       totalUndergraduateStudents: ["Pitzer Fast Facts lists 1,191 degree-seeking students."],
@@ -2357,7 +2308,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "7%",
     dataClassOf: "Class of 2029 profile and 2025–26 cost pages",
-    satActPolicy: "Considered but not required / test-optional",
     satRange: "1480–1560",
     admissionsObs1: "Pomona’s Class of 2029 profile reports 12,470 total applications and 15% international students by citizenship in the entering class.",
     admissionsObs2: "Pomona offers Early Decision I, Early Decision II, and Regular Decision; aid deadlines for prospective students are November 15 for ED I and January 15 for ED II and Regular Decision.",
@@ -2385,7 +2335,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["7% admit rate", "1480–1560 SAT range", "7:1 student-faculty ratio", "15% international in Class of 2029"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official + Niche",
       satRange: "Niche",
       englishProficiencyScore: "Official international pages reviewed",
       duolingoAccepted: "Official",
@@ -2433,7 +2382,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "4.4%",
     dataClassOf: "Class of 2029 admission profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional in the current cycle reviewed; standardized testing will return as required beginning with applicants seeking to enroll in fall 2028",
     satRange: "1500–1580",
     admissionsObs1: "Princeton uses Single-Choice Early Action and Regular Decision.",
     admissionsObs2: "Princeton’s Class of 2029 profile reports 42,303 applicants and 1,868 admitted students, implying an admit rate of about 4.4%.",
@@ -2461,7 +2409,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["4.4% admit rate", "1500–1580 SAT range", "5:1 student-faculty ratio", "Need-blind for internationals"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official admissions pages reviewed",
       duolingoAccepted: "Official admissions pages reviewed",
@@ -2481,7 +2428,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Princeton’s Class of 2029 profile reports 42,303 applicants and 1,868 admits, about a 4.4% admit rate."],
       satRange: ["Niche’s current Princeton admissions page lists a 1500–1580 SAT range."],
-      satActPolicy: ["Princeton’s standardized-testing page says testing will return as required beginning with applicants seeking to enroll in fall 2028, implying the current cycle remains test-optional."],
       totalUndergraduateStudents: ["Princeton’s profile pages list approximate undergraduate enrollment of 5,826 for 2025–26."],
       studentFacultyRatio: ["Princeton’s academics pages state a 5:1 student-to-faculty ratio."],
       internationalStudents: ["Princeton’s admissions statistics page lists 14.1% international citizens in the Class of 2029 and 65 countries represented."],
@@ -2509,7 +2455,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "8.0%",
     dataClassOf: "2024–2025 cycle class profile and 2026–27 cost pages",
-    satActPolicy: "Recommended",
     satRange: "1510–1560",
     admissionsObs1: "Rice offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "The official class profile reports 36,791 applicants and 2,948 admits in the 2024–2025 cycle, for an 8.0% admit rate.",
@@ -2537,7 +2482,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["8.0% admit rate", "1510–1560 SAT range", "Just under 6:1 ratio", "4,776 undergraduates"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official + Niche",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2557,7 +2501,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Rice’s class profile reports 36,791 applicants and 2,948 admits in the 2024–2025 cycle, for an 8.0% admit rate."],
       satRange: ["Rice’s official class profile lists a 1510–1560 SAT composite range for deposited students."],
-      satActPolicy: ["Rice’s current public admissions materials show last applicable SAT/ACT dates and Niche lists the policy as recommended."],
       regularDeadline: ["Rice’s first-year pages list November 1 for ED I and January 4 for ED II and Regular Decision."],
       feeWaiver: ["Rice’s first-year international FAQ says the application fee is $75 and international applicants are not eligible for a fee waiver."],
       totalUndergraduateStudents: ["Rice’s official About page lists 4,776 undergraduates."],
@@ -2586,7 +2529,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "41%",
     dataClassOf: "Current admissions pages and 2026–27 tuition pages reviewed in March 2026",
-    satActPolicy: "Considered but not required / test-optional",
     satRange: "1210–1360",
     admissionsObs1: "Rollins offers Early Action, Early Decision, and Regular Decision.",
     admissionsObs2: "Rollins has removed the application fee on its current first-time and international apply pages.",
@@ -2614,7 +2556,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["41% admit rate", "1210–1360 SAT range", "11:1 student-faculty ratio", "International scholarships up to full tuition"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official + Niche",
       satRange: "Niche",
       englishProficiencyScore: "Official international page reviewed",
       duolingoAccepted: "Official international page reviewed",
@@ -2661,7 +2602,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "29%",
     dataClassOf: "Class of 2029 admissions statistics and 2026–27 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1410–1530",
     admissionsObs1: "Lehigh’s official admissions statistics report 19,342 applicants and 5,601 admitted students for the Class of 2029.",
     admissionsObs2: "Lehigh offers Early Decision I, Early Decision II, and Regular Decision.",
@@ -2689,7 +2629,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["29% admit rate", "1410–1530 SAT range", "11:1 student-faculty ratio", "Strong merit potential"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2735,7 +2674,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "26%",
     dataClassOf: "Fall 2026 entering class profile and 2026–27 tuition pages",
-    satActPolicy: "Test-optional",
     satRange: "1350–1480",
     admissionsObs1: "Macalester’s Fall 2026 class profile reports 10,048 applicants and 2,656 admitted students.",
     admissionsObs2: "Macalester has both Early Decision and Early Action, in addition to Regular Decision.",
@@ -2763,7 +2701,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["26% admit rate", "1350–1480 SAT range", "10:1 student-faculty ratio", "16% international entering class"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official CDS",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2809,7 +2746,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "14.91%",
     dataClassOf: "Class of 2029 profile and 2026–27 tuition pages",
-    satActPolicy: "Test-optional",
     satRange: "1460–1530",
     admissionsObs1: "Middlebury offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Middlebury’s official class profile reports 11,831 applications and a 14.91% admit rate for the Class of 2029.",
@@ -2837,7 +2773,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["14.91% admit rate", "1460–1530 SAT range", "9:1 student-faculty ratio", "No merit aid"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2883,7 +2818,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "7.7%",
     dataClassOf: "2024–25 CDS and current undergraduate admission pages",
-    satActPolicy: "Test-optional through the current cycle reviewed",
     satRange: "1510–1560",
     admissionsObs1: "Northwestern offers Early Decision and Regular Decision.",
     admissionsObs2: "The 2024–25 CDS totals imply 49,474 applicants and 3,806 admits, which is about a 7.7% acceptance rate.",
@@ -2911,7 +2845,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["7.7% admit rate", "1510–1560 SAT range", "6:1 student-faculty ratio", "$96,236 estimated total cost"],
     sourceMap: {
       acceptanceRateAll: "Official CDS",
-      satActPolicy: "Official",
       satRange: "Official CDS",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -2958,7 +2891,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "32.8%",
     dataClassOf: "Class of 2029 profile and 2025–26 tuition pages",
-    satActPolicy: "Test-optional",
     satRange: "1390–1530",
     admissionsObs1: "Oberlin’s official first-year profile combines Arts & Sciences and Conservatory admissions and implies an overall admit rate of about 32.8%.",
     admissionsObs2: "Oberlin does not charge an application fee.",
@@ -2986,7 +2918,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["32.8% admit rate", "1390–1530 SAT range", "No application fee", "12% international first-year class"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3032,7 +2963,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "10%",
     dataClassOf: "Current public admissions and cost pages reviewed in March 2026",
-    satActPolicy: "Test-optional",
     satRange: "1360–1550",
     admissionsObs1: "Amherst remains one of the most selective liberal arts colleges in the country.",
     admissionsObs2: "Amherst’s application fee is $75, but the college also has fee-waiver pathways including its Quick Pass option.",
@@ -3060,7 +2990,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["Open curriculum", "7:1 student-faculty ratio", "About 15% international", "Strong need-based aid"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3105,7 +3034,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "16%",
     dataClassOf: "Current class profile and 2026–27 cost pages reviewed in March 2026",
-    satActPolicy: "Test-optional / considered but not required",
     satRange: "1450–1530",
     admissionsObs1: "Babson’s official class profile is more selective than the Niche public summary at the moment.",
     admissionsObs2: "Babson combines business focus, experiential learning, and a notably international incoming class.",
@@ -3133,7 +3061,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["16% admit rate", "1450–1530 SAT range", "15:1 student-faculty ratio", "26% international incoming class"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official + Niche",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3177,7 +3104,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "9%",
     dataClassOf: "Class of 2028 profile and 2025–26 cost pages reviewed in March 2026",
-    satActPolicy: "Test-optional through the 2027 first-year and transfer cycles",
     satRange: "1470–1540",
     admissionsObs1: "Barnard offers only Early Decision and Regular Decision for first-year applicants.",
     admissionsObs2: "For the 2026 cycle, Barnard’s published regular-decision page noted an extension from January 1 to January 11, 2026.",
@@ -3205,7 +3131,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["NYC location", "9% admit rate", "1470–1540 SAT range", "Meets full need for admitted students"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3249,7 +3174,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "13%",
     dataClassOf: "Current public admissions and cost materials reviewed in March 2026",
-    satActPolicy: "Test-optional",
     satRange: "1400–1510",
     admissionsObs1: "Bates has been test-optional for a very long time and continues to apply that policy to international students.",
     admissionsObs2: "Bates meets full demonstrated financial need for admitted students regardless of citizenship, but it is not need-blind for non-U.S. citizens.",
@@ -3277,7 +3201,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["Test-optional", "10:1 student-faculty ratio", "Full need met for admitted internationals", "Strong professor access"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3320,7 +3243,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "48%",
     dataClassOf: "Current public admissions and tuition pages reviewed in March 2026",
-    satActPolicy: "Test-optional with a No-Harm Testing policy",
     satRange: "1290–1410",
     admissionsObs1: "Bennington is test-optional and also states that submitted SAT/ACT scores are only used if they help the applicant.",
     admissionsObs2: "Bennington offers Early Action, Early Decision, Regular Decision, and a Late Decision round.",
@@ -3348,7 +3270,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["No application fee", "Test-optional with No-Harm Testing", "8:1 student-faculty ratio", "Field Work Term"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3394,7 +3315,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "58%",
     dataClassOf: "Class of 2029 admission facts and current tuition pages",
-    satActPolicy: "Test-optional",
     satRange: "1380–1490",
     admissionsObs1: "Fordham’s public admission-facts page shows 43,640 completed applications and a 58% acceptance rate.",
     admissionsObs2: "Fordham’s international page states that applicants applying from outside the United States are not required to submit SAT or ACT scores.",
@@ -3422,7 +3342,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["58% admit rate", "1380–1490 SAT middle 50 for admitted score-submitters", "Test-optional", "$80 fee"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official reviewed materials",
@@ -3442,7 +3361,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Fordham’s admission-facts page lists 43,640 completed applications, 25,207 offers of admission, and a 58% acceptance rate."],
       satRange: ["Fordham’s Class of 2029 academic profile lists an admitted-student SAT middle 50% of 1380–1490."],
-      satActPolicy: ["Fordham’s testing policy page says SAT/ACT are not required for admission or scholarship consideration."],
       regularDeadline: ["Fordham’s public admissions timelines and Niche both point to a January 15 regular-decision timeline."],
       feeWaiver: ["Fordham’s apply page states it participates in College Board SAT-to-college fee-waiver and NACAC fee-waiver programs."],
       meritScholarshipInternational: ["Fordham’s international scholarships page describes the full-tuition Fordham Scholarship and the Dean’s Scholarship."],
@@ -3467,7 +3385,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "16%",
     dataClassOf: "Class of 2029 and 2026–27 fee pages",
-    satActPolicy: "Test-optional",
     satRange: "1450–1560",
     admissionsObs1: "Grinnell’s class-of-2029 materials report over 9,300 actionable applications and a 16% admit rate.",
     admissionsObs2: "Grinnell does not charge an application fee.",
@@ -3495,7 +3412,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["16% admit rate", "1450–1560 SAT range", "9:1 student-faculty ratio", "No application fee"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3541,7 +3457,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "13.3%",
     dataClassOf: "Class of 2029 and 2026–27 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1440–1540",
     admissionsObs1: "Haverford offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Haverford has a $65 application fee, but the fee can be waived when a counselor or school official explains the financial circumstances.",
@@ -3569,7 +3484,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["13.3% admit rate", "1440–1540 SAT range", "9:1 student-faculty ratio", "100% of need met for admitted internationals"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3615,7 +3529,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "8%",
     dataClassOf: "Homewood Class of 2029 and 2025–26 tuition-and-aid pages",
-    satActPolicy: "Required",
     satRange: "1530–1570",
     admissionsObs1: "Hopkins requires SAT or ACT for first-year applicants.",
     admissionsObs2: "International admission is need-aware, but Hopkins meets 100% of demonstrated need for admitted international students and says that about 10% of international students receive financial aid.",
@@ -3643,7 +3556,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["8% admit rate", "1530–1570 SAT range", "6:1 student-faculty ratio", "$92,000 estimated COA"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3663,7 +3575,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Niche’s current public admissions page lists Johns Hopkins at 8%."],
       satRange: ["Hopkins Fast Facts lists a 1530–1570 SAT middle 50% for the Homewood Class of 2029."],
-      satActPolicy: ["Hopkins standardized-testing page says first-year applicants must submit SAT or ACT scores to be considered for admission."],
       regularDeadline: ["Hopkins financial-aid and application-requirements pages list November 1 for ED I and January 2 for ED II and Regular Decision, with financial-aid deadlines of November 15 and January 15 respectively."],
       totalUndergraduateStudents: ["The 2024–25 JHU CDS reports 6,356 total undergraduates."],
       internationalStudents: ["Hopkins international-applicants page says there are 800+ international undergraduates from 100+ countries.", "Hopkins Fast Facts list 13.5% international in the Homewood first-year class breakdown."],
@@ -3690,7 +3601,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "6%",
     dataClassOf: "Class of 2029 profile and current cost pages",
-    satActPolicy: "Required",
     satRange: "1500–1570",
     admissionsObs1: "Dartmouth reactivated its standardized testing requirement beginning with applicants to the Class of 2029.",
     admissionsObs2: "Dartmouth practices need-blind admission for all applicants, including international students.",
@@ -3718,7 +3628,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["6% admit rate", "1500–1570 SAT range", "Need-blind for internationals", "6.3:1 student-faculty ratio"],
     sourceMap: {
       acceptanceRateAll: "Official + Niche",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3738,7 +3647,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Dartmouth’s Class of 2029 profile reports 28,230 applications and a 6% admit rate."],
       satRange: ["Niche admissions page lists a 1500–1570 SAT range."],
-      satActPolicy: ["Dartmouth’s official testing page says testing was reactivated for the Class of 2029."],
       studentFacultyRatio: ["Dartmouth’s 2024–25 CDS reports a 6.3 to 1 student-to-faculty ratio."],
       feeWaiver: ["Dartmouth’s admissions glossary says the first-year application fee is $85 and can be waived for financial hardship."],
       needBasedAidInternational: ["Dartmouth’s international-students page states that the college is need-blind and meets full demonstrated need for admitted students."],
@@ -3763,7 +3671,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "12.6%",
     dataClassOf: "Class of 2029 profile and 2026–27 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1400–1520",
     admissionsObs1: "Davidson offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Davidson is one of the small group of colleges that says it admits students independent of ability to pay, meets full calculated need, and does so without loans in the aid package, while international admission remains need-aware.",
@@ -3791,7 +3698,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["12.6% admit rate", "1400–1520 SAT range", "8:1 student-faculty ratio", "11% international community"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3836,7 +3742,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "78%",
     dataClassOf: "2025 incoming class profile and 2026–27 financing pages",
-    satActPolicy: "Test-optional / considered but not required",
     satRange: "1230–1430",
     admissionsObs1: "Drexel offers Early Decision, Early Action, and Regular Decision.",
     admissionsObs2: "Drexel’s international pages emphasize the co-op model and real-world experience as central parts of the undergraduate value proposition.",
@@ -3864,7 +3769,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["78% admit rate", "1230–1430 SAT range", "9.2:1 student-faculty ratio", "1,082 international undergrads"],
     sourceMap: {
       acceptanceRateAll: "Niche",
-      satActPolicy: "Official + Niche",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3911,7 +3815,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "7%",
     dataClassOf: "Class of 2029 profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1520–1570",
     admissionsObs1: "Duke offers Early Decision and Regular Decision.",
     admissionsObs2: "The current official class profile reports a 12.6% Early Decision admit rate and a 4.2% Regular Decision admit rate for the Class of 2029, while Niche’s public page summarizes Duke at 7% overall.",
@@ -3939,7 +3842,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["7% admit rate", "1520–1570 SAT range", "7:1 student-faculty ratio", "6,542 undergraduates"],
     sourceMap: {
       acceptanceRateAll: "Niche + Official class-profile context",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -3986,7 +3888,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "10.3%",
     dataClassOf: "Admitted Class of 2029 brochure and 2026–27 / 2025–26 cost pages",
-    satActPolicy: "Test-optional through the 2026–2027 cycle",
     satRange: "1490–1550",
     admissionsObs1: "Emory offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "The combined Class of 2029 brochure shows 37,561 applicants and 3,869 accepted across Emory University’s undergraduate pathways, which implies an admit rate of about 10.3%.",
@@ -4014,7 +3915,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["~10.3% admit rate", "1490–1550 SAT range", "9:1 student-faculty ratio", "15–18% international first-year class"],
     sourceMap: {
       acceptanceRateAll: "Official brochure",
-      satActPolicy: "Official",
       satRange: "Official brochure",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4061,7 +3961,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "9.4%",
     dataClassOf: "Class of 2029 and 2026–27 cost pages",
-    satActPolicy: "Test-optional through the Fall 2027 admission cycle",
     satRange: "1470–1550",
     admissionsObs1: "CMC offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "The official incoming-class profile reports 6,939 applicants and 655 admits for the Class of 2029.",
@@ -4089,7 +3988,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["9.4% admit rate", "1470–1550 SAT range", "8:1 student-faculty ratio", "15% international students"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4135,7 +4033,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "49%",
     dataClassOf: "Current first-year profile and 2026–27 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1300–1440",
     admissionsObs1: "Clark offers Early Decision I, Early Action, Early Decision II, and Regular Decision.",
     admissionsObs2: "For Fall 2026 the regular-decision application deadline was extended to April 15, 2026, but the standard regular-decision cycle remains January 15.",
@@ -4163,7 +4060,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["49% admit rate", "1300–1440 SAT range", "9:1 student-faculty ratio", "No application fee"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4209,7 +4105,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "8%",
     dataClassOf: "Class of 2029 profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1450–1540",
     admissionsObs1: "Colby offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Colby emphasizes a no-fee, no-supplement application and a strong no-loan financial aid model.",
@@ -4237,7 +4132,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["8% admit rate", "1450–1540 SAT range", "10:1 student-faculty ratio", "11% international students"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4282,7 +4176,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "17%",
     dataClassOf: "Class of 2029 profile and 2026–27 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1450–1510",
     admissionsObs1: "Colgate offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Colgate is free for international applicants to apply and provides CSS Profile fee-waiver codes to international applicants for whom the CSS cost is a significant burden.",
@@ -4310,7 +4203,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["17% admit rate", "1450–1510 SAT range", "9:1 student-faculty ratio", "Free application for internationals"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4355,7 +4247,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "4.9%",
     dataClassOf: "Class of 2029 profile and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1520–1560",
     admissionsObs1: "Columbia offers Early Decision and Regular Decision.",
     admissionsObs2: "Columbia’s current Class of 2029 profile PDF shows 59,616 total applications and 2,946 total admits, which implies roughly 4.9%; a March 2025 admissions announcement reported 2,557 admission offers in the initial decision cycle.",
@@ -4383,7 +4274,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["~4.9% admit rate", "1520–1560 SAT range", "6:1 student-faculty ratio", "Strong international need-based aid"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4428,7 +4318,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "7%",
     dataClassOf: "Current public admissions pages and 2025–26 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1480–1550",
     admissionsObs1: "Bowdoin offers Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Bowdoin’s official admissions pages describe the entering class as having about 7% of applicants offered a place, while Niche currently shows 8% on its public page.",
@@ -4456,7 +4345,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["Very small college community", "Strong aid reputation", "Test-optional", "9:1 student-faculty ratio"],
     sourceMap: {
       acceptanceRateAll: "Official + Niche",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       regularDeadline: "Official",
@@ -4498,7 +4386,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "45%",
     dataClassOf: "Fall 2025 first-year profile and current affordability pages",
-    satActPolicy: "Test-optional",
     satRange: "1380–1480",
     admissionsObs1: "Brandeis offers Early Action, Early Decision I, Early Decision II, and Regular Decision.",
     admissionsObs2: "Its current official by-the-numbers page lists a 45% acceptance rate, while Niche still shows 35% on some public pages.",
@@ -4526,7 +4413,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["15.8% international undergraduates", "100% of need met in first year", "Test-optional", "Strong social-justice identity"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4569,7 +4455,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "5.65%",
     dataClassOf: "Class of 2029 profile and 2026–27 cost pages",
-    satActPolicy: "Required for first-year applicants",
     satRange: "1480–1560",
     admissionsObs1: "Brown offers Early Decision and Regular Decision only.",
     admissionsObs2: "Brown returned to requiring SAT or ACT scores for first-year applicants beginning with the 2024–25 admission cycle.",
@@ -4597,7 +4482,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["Open curriculum", "Need-blind for international first-years", "Required SAT/ACT", "6:1 student-faculty ratio"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4617,7 +4501,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Brown Admission by the Numbers reports a 5.65% acceptance rate for the undergraduate Class of 2029."],
       satRange: ["Brown Admission by the Numbers reports a 1480–1560 middle-50% SAT range."],
-      satActPolicy: ["Brown’s standardized testing page says SAT or ACT scores are required for first-year applicants."],
       englishProficiencyScore: ["Brown’s international applicants page lists minimum expected scores including TOEFL 105, IELTS 8.0, and Duolingo 130 in most cases."],
       totalCostOfAttendance: ["Brown’s cost-of-attendance page lists $99,984 for 2026–27."],
       needBasedAidInternational: ["Brown’s international applicants page states that Brown adopted a need-blind admission process for international first-year students starting with the class of 2029."]
@@ -4640,7 +4523,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "29%",
     dataClassOf: "Class of 2028 profile and 2026–27 tuition pages",
-    satActPolicy: "Test-optional",
     satRange: "1290–1490",
     admissionsObs1: "Bryn Mawr offers Early Decision and Regular Decision.",
     admissionsObs2: "The institution reports a 29% admit rate for the Class of 2028; Niche currently displays 31% on some public pages.",
@@ -4668,7 +4550,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["No application fee", "8:1 student-faculty ratio", "100% of need met", "Tri-College access"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official + Niche",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4711,7 +4592,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "20%",
     dataClassOf: "Class of 2029 profile and 2025–26 / 2026–27 cost pages",
-    satActPolicy: "Test-optional",
     satRange: "1430–1550",
     admissionsObs1: "Carleton offers Early Decision and Regular Decision.",
     admissionsObs2: "The Class of 2029 profile reports a 20% admission rate, while Niche currently shows 22% on some public pages.",
@@ -4739,7 +4619,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["8:1 student-faculty ratio", "No application fee", "20% admit rate", "More than two-thirds complete an internship"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Niche + institutional positioning",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4783,7 +4662,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "4.2%",
     dataClassOf: "Class of 2029 admissions statistics and 2025–26 cost pages",
-    satActPolicy: "Required",
     satRange: "1500–1580",
     admissionsObs1: "Harvard’s current admissions statistics page shows 47,893 applicants and 2,003 admitted students for the Class of 2029.",
     admissionsObs2: "Harvard uses Restrictive Early Action rather than Early Decision.",
@@ -4811,7 +4689,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["4.2% admit rate", "1500–1580 SAT range", "7:1 student-faculty ratio", "Need-based aid for all admitted students"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Niche",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4831,7 +4708,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Harvard’s admissions statistics page lists 47,893 applicants and 2,003 admitted students for the Class of 2029, which is about 4.2%."],
       satRange: ["Niche’s Harvard admissions page lists an SAT range of 1500–1580."],
-      satActPolicy: ["Harvard’s international-applicants and standardized-testing pages say SAT or ACT is required, with limited alternative pathways only when those exams are inaccessible."],
       englishProficiencyScore: ["Harvard’s international-applicants and FAQ pages state that TOEFL, IELTS, and Duolingo are not required and cannot satisfy the testing requirement, though they may be submitted for review."],
       totalUndergraduateStudents: ["Harvard’s About page lists 7,103 students and a 7:1 student-to-faculty ratio."],
       internationalStudents: ["Harvard’s admissions statistics page lists 16% of the Class of 2029 in the International geography category based on permanent address."],
@@ -4860,7 +4736,6 @@ const DETAILED_OVERRIDES = {
     ],
     acceptanceRateAll: "5%",
     dataClassOf: "Class of 2029 admissions facts and 2025–26 cost pages",
-    satActPolicy: "Required for the 2025–26 application cycle, with hardship-based testing waivers available",
     satRange: "1510–1560",
     admissionsObs1: "Penn offers Early Decision and Regular Decision.",
     admissionsObs2: "Penn’s official facts page reports 72,544 applications and 3,570 offers of admission for the Class of 2029.",
@@ -4888,7 +4763,6 @@ const DETAILED_OVERRIDES = {
     highlights: ["5% admit rate", "1510–1560 SAT range", "6:1 student-faculty ratio", "15% international by home address"],
     sourceMap: {
       acceptanceRateAll: "Official",
-      satActPolicy: "Official",
       satRange: "Official",
       englishProficiencyScore: "Official",
       duolingoAccepted: "Official",
@@ -4908,7 +4782,6 @@ const DETAILED_OVERRIDES = {
     fieldEvidence: {
       acceptanceRateAll: ["Penn’s official facts page reports 72,544 applications and 3,570 offers of admission for the Class of 2029, or 5%."],
       satRange: ["Penn’s incoming class profile lists a 1510–1560 SAT range for enrolled students who submitted scores."],
-      satActPolicy: ["Penn’s testing page says SAT or ACT is required for the 2025–26 admissions cycle, with a hardship-based testing waiver available."],
       regularDeadline: ["Penn’s first-year-applicants page lists November 1 for Early Decision and January 5 for Regular Decision."],
       englishProficiencyScore: ["Penn’s international-applicants page says applicants who do not meet the English-language criteria must submit TOEFL, IELTS, or Duolingo, and Penn’s FAQ says competitive applicants tend to have IELTS 7+ and Duolingo 130+."],
       totalUndergraduateStudents: ["Penn’s official facts page lists 9,962 full-time and 509 part-time undergraduates."],
