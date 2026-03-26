@@ -77,6 +77,7 @@ const DEFAULT_RECORD = {
   majors: [],
   academicProgramming: [],
   highlights: [],
+  opportunities: [],
   sourceMap: {},
   fieldEvidence: {},
   subjectiveAnalysis: {},
@@ -637,6 +638,310 @@ const BASE_SCHOOL_PROFILES = [
   }
 ];
 
+const UNIVERSITY_OPPORTUNITIES = {
+  "Amherst College": [
+    "Study abroad through Amherst’s Office of Global Education, which currently says Amherst approves approximately 170 programs in more than 50 countries; Amherst also notes that about 45% of students study abroad.",
+    "Build an IR-focused path through the Five-College International Relations Certificate, a concrete academic add-on for students combining politics, economics, languages, and regional study.",
+    "For speaking and argumentation, Amherst students can plug into the Amherst Debate Society, and Amherst also states that students in the Five College Consortium can participate in clubs and organizations across member campuses.",
+    "That Five College access matters here: even if Amherst is less club-saturated than some universities, the consortium meaningfully expands options for diplomacy, debate, and internationally oriented extracurriculars.",
+  ],
+  "Babson College": [
+    "The standout global-study structure is Babson’s Glavin Office: students can pursue semester study abroad, Electives Abroad, and especially the International Consulting Experience, which pairs travel with client-facing international work.",
+    "For MUN specifically, the named club to know is Babson Olin Wellesley Model United Nations, which Babson describes as a group that debates real-world global issues and competes with colleges around the country.",
+    "For politics and current affairs beyond MUN, Babson Political Association (BPA) is a concrete option; Babson says BPA promotes healthy political discussion and participation on campus.",
+    "Babson is strongest not for traditional IR-theory club density, but for combining global business exposure, entrepreneurship, and cross-border problem-solving through highly applied international programs.",
+  ],
+  "Barnard College": [
+    "Barnard students can pursue study abroad through Barnard’s study-abroad infrastructure while keeping the advantage of the Columbia ecosystem and New York-based global opportunities.",
+    "For international relations, the most important Columbia-side name is Columbia International Relations Council and Association (CIRCA), one of Columbia’s largest student-run international relations organizations.",
+    "Within that ecosystem, CIRCA also runs major Model UN conference platforms such as CMUNNY and CMUNCE, which is especially valuable for students who want both delegate work and conference-organizing experience.",
+    "For debate and public argument, Barnard students can also tap into the Columbia Debate Society, making Barnard especially strong for students who want a liberal-arts setting with access to a much larger IR-and-debate universe.",
+  ],
+  "Bates College": [
+    "Study abroad runs through Bates’s Center for Global Education, which Bates describes as the office providing advising, programming, and resources for students seeking to study off-campus.",
+    "For diplomacy and conference work, the most obvious named opportunity is Bates Model UN, which Bates describes as a space for students interested in debate, international issues, and careers in international relations and diplomacy.",
+    "For Europe-focused or regional-interest communities, Bates also lists Bates Union of European Students as an active group on Engage.",
+    "For law, policy, and argumentation, Bates lists Law Society alongside International Club and Bates Initiative for Government Studies, so the opportunities section should reflect that Bates has several directly relevant organizations, not just a generic 'global issues' vibe.",
+  ],
+  "Bennington College": [
+    "Bennington’s international opportunity set is unusually self-directed: its Study Abroad and Study Away office says students can use international exchange programs, partner and affiliate providers, direct enrollment, or even propose a new program.",
+    "A particularly concrete option is the Kansai Gaidai Direct Exchange, which Bennington highlights as a program that lets students study in Japan while continuing to pay Bennington College and use Bennington aid.",
+    "For globally engaged public-action work, the Center for the Advancement of Public Action (CAPA) is the key named structure; its initiatives include Human Rights and Peacebuilding, Art and Public Action, and Building Regenerative and Resilient Communities.",
+    "Bennington is less of a classic 'join Model UN / join Mock Trial' campus and more of a 'design your own public-action profile' campus through CAPA, annual Field Work Term, and fellowships like the Henry Luce Foundation Fellowship in Public Action.",
+  ],
+  "Bowdoin College": [
+    "Study abroad is a real institutional strength here: Bowdoin’s Office of Off-Campus Study frames it as a 'life-changing' part of the Bowdoin experience, and Bowdoin explicitly allows students to take their financial aid with them when they study away.",
+    "For MUN, there is now a named Bowdoin Model UN club; Bowdoin reported in 2025 that eleven Bowdoin students from the club chaired a Model UN conference in Midcoast Maine.",
+    "For debate, Bowdoin has a Debate Club, and Bowdoin also has the historic Peucinian Society, which the college has described as a longstanding student debate club.",
+    "For students interested in public-service or policy-adjacent impact beyond committee simulation, the McKeen Center adds concrete programs like Common Good Project Teams and the Common Good Grant.",
+  ],
+  "Brandeis University": [
+    "Brandeis students can study abroad through the university’s global education system and then come back into one of the stronger law, diplomacy, and policy club ecosystems in this segment of the list.",
+    "For MUN, the exact club name is Brandeis Model United Nations Club.",
+    "For law and courtroom-style advocacy, Brandeis University Mock Trial Association is a direct fit, and for rhetoric-focused speaking the university also lists Brandeis Academic Debate and Speech Society.",
+    "If the student wants an explicitly international-affairs layer beyond competition clubs, Brandeis also lists Brandeis Society for International Affairs, which makes this a much more specific and useful opportunities profile than a generic 'social justice' description.",
+  ],
+  "Brown University": [
+    "Brown’s study-abroad ecosystem is one of the strongest in this set: Brown says undergraduates can study abroad through a wide variety of culturally immersive academic programs, including semester options in more than 40 countries and Brown-administered or CASA pathways.",
+    "For MUN, the key named organization is Model United Nations, Brown: Brown says the club develops public speaking, rhetoric, writing, and organizational skills, and includes both BUSUN and the Travel Team.",
+    "For law and advocacy, Brown Mock Trial competes on the American Mock Trial Association circuit and trains students in evidence, trial advocacy, and case strategy.",
+    "For political writing and analysis, Brown Political Review is a major extracurricular asset: Brown describes it as a student-run, nonpartisan political journalism magazine with strong coverage of regional, national, and international politics.",
+  ],
+  "Bryn Mawr College": [
+    "Study abroad is handled through Bryn Mawr’s Global Engagement office, which provides dedicated advising and application support for students planning an overseas semester or year.",
+    "For advocacy and courtroom skills, Bryn Mawr has its own Mock Trial organization, which says it fields teams made up entirely of Bryn Mawr students for AMTA and invitational competitions.",
+    "For law, regulation, and policy writing, the Tri-Co Law Review is a standout named opportunity shared across Bryn Mawr, Haverford, and Swarthmore.",
+    "The opportunities profile here should also reflect the real structural advantage of Bryn Mawr’s ecosystem: many clubs are Bryn Mawr-only, Bi-Co, or Tri-Co, so students are not limited to a single-campus extracurricular universe.",
+  ],
+  "Carleton College": [
+    "Carleton’s Off-Campus Studies ecosystem is a real differentiator: the college says off-campus study is an integral part of the curriculum, nearly 70% of students typically participate, and students can choose among Carleton faculty-led programs, Carleton Global Engagement programs, and a wide range of approved non-Carleton options.",
+    "For diplomacy, the exact organization to name is Model United Nations; Carleton has publicly highlighted major success at World Model United Nations, including top delegation results, so this is not a token club on campus.",
+    "For courtroom-style advocacy, the named team is Mixed Mock Trial, which Carleton students themselves describe as a serious competitive activity with multiple teams and a substantial practice structure.",
+    "For the broader politics-and-IR ecosystem, a more specific opportunities profile should also mention International Relations Council, which has long existed in Carleton’s political science world as an identifiable student organization rather than just a vague ‘international affairs interest.’",
+  ],
+  "Claremont McKenna College": [
+    "CMC’s Center for Global Education runs study abroad with a very explicit academic-and-professional framing, and students can use both CMC and wider Claremont resources while abroad; the college also states that students keep their financial aid, grants, and scholarships on approved programs.",
+    "For diplomacy and public speaking, the exact team to mention is CMCMUN, Claremont McKenna’s Model U.N. program; CMC has also publicly tied CMCMUN to joint programming with Claremont Colleges Debate Union and Claremont McKenna College Mock Trial, which gives the school a very concrete speech-and-argument ecosystem.",
+    "CMC has a signature public-affairs platform in the Marian Miner Cook Athenaeum, where students regularly engage with scholars, diplomats, policymakers, and other high-level speakers four nights a week during the school year.",
+    "For students interested in policy research, one of the most specific named opportunities is the Rose Institute of State and Local Government, which employs undergraduates in serious research on governance, elections, federalism, and public policy.",
+  ],
+  "Clark University": [
+    "Clark’s study abroad structure is more substantial than a generic ‘semester overseas’ line: the university says it offers more than 150 programs, and its Study Abroad office is built to help students map academics, credits, and funding in a serious way.",
+    "For students interested in diplomacy and advocacy, Clark’s Political Science program explicitly points to its highly successful Mock Trial team and its Model United Nations program, which Clark describes as one of the top 15 in the country.",
+    "That same political-science pathway also highlights a faculty-led Washington, D.C. experience where students attend U.S. Supreme Court oral arguments and meet legal professionals, which is a much more concrete opportunity than a generic ‘policy exposure’ claim.",
+    "Clark’s broader experiential framework is LEEP — Liberal Education and Effective Practice — so the opportunities section should reflect that internships, research, community engagement, and globally oriented work are built into the university’s model rather than added on at the margins.",
+  ],
+  "Colby College": [
+    "At Colby, study abroad sits inside the larger DavisConnects ecosystem, which explicitly links global experiences with internships and research; students can also use January’s Jan Plan for faculty-led experiential courses abroad.",
+    "For diplomacy, the exact organization to name is Colby Model United Nations, which Colby’s student-life directory describes as a club grounded in international relations and affairs rather than a vague one-off activity.",
+    "For debate and structured argumentation, the named club is the George E. Murray Debate Society, which trains students in parliamentary debate and tournament competition.",
+    "A stronger opportunities profile should also mention International Club as a named space for cross-cultural exchange, because Colby’s international ecosystem is not just academic — it also has a social and community-building layer that matters for globally minded students.",
+  ],
+  "Colgate University": [
+    "Off-campus study is one of Colgate’s clearest named strengths: the university says it sponsors up to 20 semester-long, faculty-led study groups each year, and it publicly highlights destinations across the world as well as specific options like the Washington, D.C., Study Group.",
+    "Colgate’s opportunities section should not stop at ‘international relations clubs’: official university material directly references Model United Nations, Model Arab League, and European Simulation as real student pathways for diplomacy-style competition and negotiation.",
+    "Because Colgate’s off-campus structure is so distinctive, it is also worth naming Colgate Study Groups specifically rather than saying only ‘study abroad’; that is one of the university’s signature formats, not just a generic office service.",
+    "This makes Colgate especially appealing for students who want a liberal arts campus where international exposure can come through both classic study abroad and simulation-heavy political programming.",
+  ],
+  "Columbia University": [
+    "Columbia’s global opportunities are unusually broad even by elite-university standards: Undergraduate Admissions says students have access to 11 Global Centers and hundreds of program offerings in more than 40 countries, and Columbia also advertises 150+ study abroad programs with academic-year financial aid portability.",
+    "For Model UN, one of the most concrete named opportunities is CMUNCE — the Columbia Model United Nations Conference and Exposition — which is one of the institution’s flagship diplomacy-related student enterprises.",
+    "For politics, the exact organization to mention is the Columbia Political Union (CPU), which Columbia describes as a student-run organization founded in 1935 to deepen student involvement in political life.",
+    "For law and oral advocacy, Columbia Mock Trial is another very specific fit; the university’s own student-group pages describe it as a competitive activity centered on legal analysis, persuasive speaking, and quick thinking under pressure.",
+  ],
+  "Dartmouth College": [
+    "Dartmouth’s study-abroad ecosystem runs through the Frank J. Guarini Institute for International Education, and the college says off-campus study is possible around the globe throughout the year; Dartmouth also highlights that roughly half of students study away and that there are 30+ international and domestic programs.",
+    "For diplomacy, the exact club name is Dartmouth Undergraduate Model United Nations, which is tied to the Rockefeller Center and explicitly frames itself around diplomatic communication, collaboration, and debate on international affairs.",
+    "Dartmouth’s MUN ecosystem also includes DartMUN, the student-run conference, which makes the opportunity more substantial than just attending occasional intercollegiate competitions.",
+    "For broader politics and argumentation, specific named organizations worth mentioning include the Dartmouth Political Union and the Mock Trial Society, both of which deepen the public-speaking and policy-discussion environment beyond the classroom.",
+  ],
+  "Davidson College": [
+    "At Davidson, study abroad is not just an option but part of a named international ecosystem: the college says education abroad is integral to the liberal arts experience, and the Dean Rusk International Studies Program funds student travel, research, internships, service, and study abroad.",
+    "Davidson’s admissions materials also state that more than $200,000 is set aside annually for Dean Rusk travel grants, which makes global experience here unusually concrete and fund-backed for undergraduates.",
+    "For law and courtroom advocacy, the exact organization to name is the Davidson Mock Trial Association (DMTA), which Davidson archives describe as a long-running competitive academic team that travels nationally.",
+    "The strongest version of this opportunities section should therefore combine Dean Rusk, Education Abroad, and DMTA, because those are the named structures that make Davidson especially compelling for globally minded and argument-driven students.",
+  ],
+  "Drexel University": [
+    "Drexel Global’s Education Abroad office gives students a formal route into overseas study, including Drexel-sponsored, exchange, and other undergraduate programs, while the university’s co-op model creates a second lane for internationally relevant professional experience.",
+    "For advocacy and legal reasoning, the exact team to name is the Drexel Undergraduate Mock Trial Association (DUMT), which appears both on DragonLink and in Drexel academic materials tied to philosophy and PPE.",
+    "For diplomacy and international affairs, Drexel Model United Nations is also a specifically named student organization in Drexel materials, especially around Global Studies and student-organization listings.",
+    "A stronger profile should also mention Pennoni Honors College and Drexel Co-op, because together they create unusually practical pathways into fellowships, global experiences, and work-connected policy exposure rather than leaving those opportunities purely extracurricular.",
+  ],
+  "Duke University": [
+    "Duke’s Global Education Office is unusually robust: the university says students can access 35+ Duke-administered programs and 120+ Duke-approved programs, including named options like Duke in Berlin, Duke in Madrid, Duke in Glasgow, and Duke in DC.",
+    "For students interested in policy-heavy study away, Duke in DC is especially specific and useful: Sanford describes it as a semester where students live, study, and work in Washington while combining coursework with an internship.",
+    "For globally engaged service, DukeEngage is one of the clearest named opportunities on campus; Duke describes it as an eight-week immersive summer program placing students in global communities addressing critical social issues, with living expenses covered.",
+    "For clubs, the exact names to mention are Duke International Relations Association (DIRA) and Duke Mock Trial, both of which appear in Duke’s official student-organization ecosystem and fit students interested in diplomacy, argumentation, and public affairs.",
+  ],
+  "Emory University": [
+    "Emory’s Office of International and Summer Programs / Education Abroad is the clearest named study-away structure here: Emory says it offers 90+ semester or year programs and roughly 20–25 summer programs across 40+ countries.",
+    "For debate, the exact flagship name is the Barkley Forum for Debate, Deliberation, and Dialogue — one of Emory’s best-known speaking and argumentation institutions.",
+    "For courtroom-style advocacy, The Hub at Emory specifically lists Ben Pius Mock Trial as a recognized student organization.",
+    "For policy and human-rights exposure beyond clubs, Emory students can also tap opportunities tied to The Carter Center, which the university highlights as a major internship and public-service pathway."
+  ],
+  "Fordham University": [
+    "Fordham’s International and Study Abroad Programs Office is unusually strong: the university highlights 125+ study abroad programs in 52 countries and signature Fordham programs in places like London, Pretoria, and Granada.",
+    "Fordham also runs a Global Ambassador Program through its study abroad office, so students can get advice directly from peers who already studied away.",
+    "For diplomacy and conference-style work, Fordham’s official student-organization listings specifically name Model UN / Model United Nations on both the Rose Hill and Lincoln Center campuses.",
+    "For law, policy, and advocacy, Fordham’s own org directories also point to Mock Trial, the Fordham Political Review, and the Fordham Undergraduate Law Review."
+  ],
+  "Grinnell College": [
+    "Grinnell’s Office of Off-Campus Study is a real strength: the college says more than half of each graduating class participates in semester- or year-long off-campus study, with aid that can travel.",
+    "The most distinctive named program is Grinnell-in-London (GIL), a long-running Grinnell faculty-led semester in London and one of the college’s clearest international flagship options.",
+    "Through the Institute for Global Engagement, Global Envoys act as paid peer mentors for students who want to study, travel, or intern abroad; the same ecosystem also points students toward Global Learning Program and Course-Embedded Travel opportunities.",
+    "For student organizations, Grinnell gives you more specific names than generic 'global clubs' — examples include BRASA (Brazilian Student Association), Campus Democrats, and Model United Nations."
+  ],
+  "Harvard University": [
+    "Harvard’s Office of International Education (OIE) is the key named structure for study abroad: OIE advises semester and summer programs, and Harvard notes that financial aid can travel with approved semester-time study abroad.",
+    "For global internships rather than only coursework abroad, a very concrete opportunity is the Center for International Development’s CID Global Internship Program.",
+    "For politics and public-service exposure, the Institute of Politics is one of Harvard’s strongest named ecosystems, with student programs and the Director’s Internship Program for funded placements in government and public life.",
+    "Another especially relevant opportunity for policy-minded students is the IOP Policy Program, an undergraduate-run think tank focused on research, writing, and public-policy analysis."
+  ],
+  "Haverford College": [
+    "Haverford’s Office of International Academic Programs oversees the college’s approved semester- and year-long study-abroad options, and the current programs page lists dozens of approved pathways.",
+    "The Center for Peace and Global Citizenship (CPGC) is one of Haverford’s most important named opportunity structures, tying academic work to peace, justice, and global engagement.",
+    "More specifically, CPGC Fellowships fund summer internships and professional-development experiences with social-justice organizations, government agencies, and mission-driven institutions.",
+    "For advocacy and law, Haverford Mock Trial is a concrete named opportunity with national visibility, and it fits especially well for students interested in pre-law and public argument."
+  ],
+  "Johns Hopkins University": [
+    "The Global Education Office is the core study-abroad infrastructure at Hopkins: the university says students can choose from 400+ approved programs, and hundreds of undergraduates go abroad each year.",
+    "For diplomacy and foreign affairs, Hopkins itself points students toward specific names like HopMUN (Model UN), the Hopkins Podcast on Foreign Affairs (POFA), and Hopkins Votes.",
+    "For argumentation and law-adjacent work, official Hopkins materials also highlight JHU Debate Council, Mock Trial, and the Johns Hopkins Undergraduate Law Review.",
+    "Academically, Hopkins political science students also gain unusual access to graduate-level courses at SAIS plus research and internship pathways in Baltimore, Washington, and abroad."
+  ],
+  "Lehigh University": [
+    "Lehigh’s study-away infrastructure is broad — the university highlights 250+ study abroad programs through its global opportunities ecosystem.",
+    "The standout named opportunity is the Iacocca International Internship Program (IIIP), which places students in structured international internships and research experiences abroad.",
+    "Lehigh is also unusually strong in direct UN access through the Lehigh University / United Nations Partnership, which organizes UN briefings, academic programming, and internship pathways.",
+    "The most specific policy-facing names to mention are the Youth Representative Program — founded at Lehigh as the world’s first UN Youth Representative Program — and UNA-Lehigh, the university’s United Nations Association chapter."
+  ],
+  "Macalester College": [
+    "Macalester’s Center for Study Away is one of the college’s signature strengths; Macalester says nearly 60% of students participate in study away during their time there.",
+    "For diplomacy, the exact team to name is Macalester Model United Nations (MacMUN), part of the college’s official forensics ecosystem.",
+    "For law and advocacy, Macalester’s forensics structure also includes Mock Trial and Moot Court.",
+    "For students who want research-heavy speaking, Macalester additionally fields Policy Debate and Ethics/Bioethics Bowl, making it unusually rich for argument, policy, and public reasoning."
+  ],
+  "Middlebury College": [
+    "Study abroad is one of Middlebury’s defining named strengths: the college says more than half of the junior class studies abroad through 90+ programs in 40+ countries.",
+    "The flagship structure is the C.V. Starr-Middlebury Schools Abroad network, with dedicated sites in places like Brazil, China, France, Germany, Japan, Jordan, Morocco, Spain, Uruguay, and the UK.",
+    "What makes Middlebury especially strong is that many Schools Abroad also support internships for credit, so students can combine language immersion with professional experience.",
+    "On campus, the specific groups worth naming are Middlebury Model United Nations, Middlebury Mock Trial, and the Middlebury Debate Society."
+  ],
+  "Northwestern University": [
+    "Northwestern’s Global Learning Office (GLO) is the key named study-away office, and Buffett’s undergraduate opportunities pages emphasize credit-bearing study abroad, exchange, and academic internship pathways.",
+    "The single most distinctive program to mention is the Global Engagement Studies Institute (GESI), a Northwestern study-abroad model that combines coursework, host-family immersion, and internships in sites like Argentina, Costa Rica, Morocco, Thailand, Uganda, and Vietnam.",
+    "For globally focused cohorts, the Elliott Scholars Program is another concrete Buffett opportunity for undergraduates working deeply on a major issue in international affairs.",
+    "For extracurriculars, the strongest specific names are Northwestern University Model United Nations, Northwestern Mock Trial, International Studies Society, Northwestern Political Union, and Alexander Hamilton Society."
+  ],
+  "Oberlin College": [
+    "Oberlin’s Study Away office curates a portfolio of 100+ programs, and its January Winter Term gives students an extra built-in slot for faculty-led travel, internships, research, or international projects.",
+    "For diplomacy- and law-style extracurriculars, Oberlin’s own materials point to Model United Nations, the campus calendar has a current Mock Trial Team organization, and the Law and Justice Scholars Program includes LAWS 400 Legal Advocacy with mock-trial work.",
+    "Because Oberlin combines study away, Winter Term, and close faculty advising, it works especially well for students trying to connect politics, language, social justice, or regional study with real off-campus experience.",
+    "Best fit here: a student who wants global engagement in a highly progressive liberal-arts setting where activism, public reasoning, and small-class mentorship matter a lot.",
+  ],
+  "Pitzer College": [
+    "Pitzer’s Study Abroad & International Programs office says students can choose from 50+ programs in 30+ countries, including direct-run options such as Pitzer in Costa Rica, Ecuador, Italy, Nepal, Southern Africa, and Vietnam.",
+    "A real Pitzer-specific advantage is that some of those programs connect directly to the college’s social-responsibility ethos, with community engagement or volunteering built into the academic experience.",
+    "For extracurriculars, Pitzer students can use both Pitzer clubs and the 5C ecosystem through Engage@Claremont; concrete diplomacy-oriented names in that wider consortium include Claremont McKenna College Model United Nations (CMCMUN), Pomona College Model United Nations (PCMUN), and Claremont McKenna Mock Trial.",
+    "Excellent choice for students who want explicitly global, social-justice-centered study abroad plus the freedom to pull competitions and organizations from across the Claremont consortium.",
+  ],
+  "Pomona College": [
+    "Pomona’s International & Domestic Programs office says students can choose from roughly 70 programs in 38+ countries, and about half of Pomona students study off campus before graduating.",
+    "Pomona also has unusually concrete named pathways abroad, including the Pomona College Cambridge Program at Jesus College, the Pomona College Program at the University of Edinburgh, and the Macalester-Pomona-Swarthmore Program in Cape Town.",
+    "For diplomacy and policy extracurriculars, the strongest exact names are Pomona College Model United Nations (PCMUN), which is a 4C team, Pomona College Mock Trial, and the Claremont Journal of International Relations.",
+    "One of the strongest options in this section for students who want elite liberal-arts academics plus a serious consortium-based ecosystem for MUN, policy, and international affairs.",
+  ],
+  "Princeton University": [
+    "Princeton’s global-learning infrastructure is much more specific than a generic study-abroad office: PIIRS runs Global Seminars, Seminars Abroad, and Exploration Seminars, while Princeton International supports broader learning-abroad planning.",
+    "For diplomacy, public speaking, and policy, the most important exact names are the Princeton Model United Nations Team (PMUNT), the International Relations Council, the Princeton Debate Panel, Princeton Mock Trial, and the broader American Whig-Cliosophic Society ecosystem.",
+    "If you want international affairs beyond clubs, Princeton also layers in unusually strong undergraduate-facing policy infrastructure through SPIA and PIIRS.",
+    "Best for students who want world-class academics, very serious debate and diplomacy organizations, and international experiences that are tightly integrated into the curriculum rather than tacked on.",
+  ],
+  "Rice University": [
+    "Rice’s Office of Study Abroad covers the classic semester/year route, but one of Rice’s real strengths is its wider menu of named international programs: Rice in Country, the Rice Global Paris Center, Moody Global Fellows, and OEDK iSEED.",
+    "Rice in Country is especially distinctive because it combines six weeks abroad with coursework, homestays, community engagement, and local language partners; recent Rice coverage highlights destinations such as Mexico, Spain, Taiwan, Brazil, and France.",
+    "For advocacy and public-speaking extracurriculars, the clearest exact names are Rice Speech and Debate — officially the George R. Brown Forensics Society — and Rice University Mock Trial.",
+    "Strong fit for students who want a research university with real global-program infrastructure, serious rhetoric training, and access to Houston-linked policy, nonprofit, and international opportunities.",
+  ],
+  "Rollins College": [
+    "Rollins is unusually study-abroad-heavy: its official site highlights 90+ programs overall, 60+ semester programs, and concrete options like CEA CAPA London Internship, Al Akhawayn University in Morocco, Kansai Gaidai University in Japan, and IES Buenos Aires.",
+    "Rollins also has a strong short-term immersion layer through faculty-led field studies, with current examples in Brazil, Guadeloupe, Costa Rica, Uganda/Rwanda, and other locations depending on term.",
+    "For internationally minded extracurriculars, the most concrete names are the Rollins Debate Team and the Rollins Model United Nations pathway/course, which has recently competed in collegiate conferences and is explicitly built into the international relations curriculum through POL 354 Model United Nations.",
+    "Very good option for students who want a smaller private college where study abroad feels genuinely central and pairs well with debate, politics, and communication.",
+  ],
+  "Skidmore College": [
+    "Skidmore’s Off-Campus Study & Exchanges office supports semester and year-long programs with advising before departure, support while abroad, and reintegration help when students return.",
+    "For diplomacy and policy extracurriculars, Skidmore’s own International Affairs pages explicitly name the United Nations Club, the Model European Union Club, and the International Affairs Club.",
+    "That combination is especially useful because the clubs are tied directly to international-politics programming: the U.N. Club prepares students for intercollegiate simulations, the Model EU Club has a EuroSim track, and IAC runs speakers, dinners, teach-ins, and current-affairs events.",
+    "Great fit for a student who wants a creative liberal-arts environment but still wants concrete international-affairs clubs instead of vague 'global mindedness.'",
+  ],
+  "Stanford University": [
+    "Stanford’s signature study-away platform is Bing Overseas Studies Programs (BOSP), and the current program infrastructure highlights quarter-length options in places like Berlin, Cape Town, Florence, Madrid, New York, Oxford, Paris, and Santiago, alongside Stanford in Washington.",
+    "For extracurriculars, the strongest exact names are the Society for International Affairs at Stanford (SIAS), Stanford University Model United Nations / the Stanford Model United Nations Conference ecosystem, Stanford Mock Trial, Stanford Debate Society, and Stanford Political Union.",
+    "BOSP is one of the clearest study-away advantages in this whole list, and Stanford’s club ecosystem is unusually deep for students who want to combine tech, policy, entrepreneurship, and public speaking instead of choosing only one lane.",
+    "Best for students who want elite STEM + policy crossover and a campus where debate, mock trial, international affairs, and ambitious project-building all reinforce each other.",
+  ],
+  "Stetson University": [
+    "Stetson’s Study Abroad office offers semester and year-long study plus concrete exchange options such as Toyo University in Tokyo, Universidad Carlos III de Madrid (English Program), and the University of East Anglia.",
+    "For diplomacy and policy simulation, Stetson has multiple named tracks: the Stetson Model United Nations Team, the Stetson Model Debate Team, and the Patrick L. Smith Model United States Senate.",
+    "For law-style advocacy, Stetson Undergraduate Mock Trial is a real strength: the official team pages highlight AMTA competition, multiple 2024–25 tournament wins, and a deep pre-law/public-speaking culture.",
+    "Especially attractive for students who want a more accessible private university where study abroad, Model U.N., debate, mock trial, and pre-law all have visible institutional homes.",
+  ],
+  "Swarthmore College": [
+    "Swarthmore’s Global Engagement Office says about 40% of students use off-campus opportunities, including Swarthmore-administered programs, reciprocal exchanges, affiliated programs, and approved university options.",
+    "For advocacy and diplomacy, the clearest exact names are the Amos J. Peaslee Debate Society and Swarthmore Mock Trial, both of which give strong public-speaking and argument training.",
+    "Swarthmore’s own materials also continue to list Model United Nations among student activities, so it remains a good place for students trying to build a diplomacy-oriented profile inside a very rigorous liberal-arts environment.",
+    "Best fit for students who want very high academic rigor plus serious debate/advocacy opportunities and broad study-away support.",
+  ],
+  "Tufts University": [
+    "Tufts Global Education and the broader Global Tufts ecosystem give students real study-abroad and globally oriented academic pathways, especially for students building an international profile.",
+    "For diplomacy, the most concrete named opportunity is Tufts Model United Nations: Tufts Admissions highlights that the team travels to four debates in two different countries each year.",
+    "For structured argument, Tufts Debate Society competes in APDA-style parliamentary debate and hosts an annual tournament on the Hill, while Tufts Mock Trial is described by Tufts Admissions as routinely ranked among the top teams in the country.",
+    "Boston access, Tufts’s international-relations strength, and the Fletcher-adjacent policy environment make this one of the clearest fits for students who want IR plus debate, law, or global-policy communication.",
+  ],
+  "University of Chicago": [
+    "Study abroad through UChicago Study Abroad, especially the John W. Boyer Center in Paris and Core-driven options like European Civilization in Paris, plus other programs in places like London, Hong Kong, and Barcelona.",
+    "Chicago Model United Nations is a real standout here: it runs ChoMUN and fields a nationally competitive travel team.",
+    "The Chicago Debate Society, UChicago Mock Trial, and UChicago Moot Court give students unusually strong homes for structured argument and public speaking.",
+    "The Institute of Politics and the Chicago Center on Democracy are major advantages for students who want policy, elections, and public-life exposure beyond the classroom.",
+  ],
+  "University of Kentucky": [
+    "Education Abroad & Exchanges is unusually usable here: First Steps advising, MAPs by major, peer ambassadors, and exchange or faculty-led options, with International Studies students commonly using programs across 150+ countries.",
+    "Model United Nations (Wildcat MUN) is a real diplomacy-and-travel club rather than just a casual interest group.",
+    "UK Mock Trial gives a concrete courtroom advocacy path, and UK Debate adds another serious public-speaking lane.",
+    "For a student who wants flagship value but still wants specific global infrastructure, Kentucky's Education Abroad system plus the International Studies ecosystem make it much more interesting than people expect.",
+  ],
+  "University of Miami": [
+    "Study abroad through UM's Office of Study Abroad, with 60+ options including UPrograms and partner exchanges in places like Prague, Shanghai, Cape Town, Tokyo, Kyoto, Barcelona, Madrid, London, and Rome.",
+    "University of Miami Model United Nations is one of the clearest named opportunities here; the team describes itself as Top 8 internationally.",
+    "UM Mock Trial Association is a real competitive team for students interested in litigation, advocacy, and courtroom-style speaking.",
+    "The Debate Team and Miami's hemispheric, Latin America-facing location make UM especially compelling for students who want global affairs with a more real-world cross-border texture.",
+  ],
+  "University of Notre Dame": [
+    "Notre Dame Global is a major asset: the university highlights study abroad in 26 countries and a global network spanning 13 locations in 11 countries, with especially recognizable pathways like the Rome Global Gateway.",
+    "The Model United Nations Club of Notre Dame and the student-run Notre Dame Model United Nations Conference (NDMUNC) are concrete pluses for students who want serious simulation experience.",
+    "Notre Dame Debate Team and the Notre Dame Mock Trial Association give strong parallel lanes for argumentation, persuasion, and pre-law development.",
+    "The Keough School of Global Affairs, Kroc Institute, and Nanovic Institute make Notre Dame stronger in global affairs than many people initially assume.",
+  ],
+  "University of Pennsylvania": [
+    "Penn Abroad is unusually strong because it is not just semester exchange: Penn Global Seminars combine classes with travel, and Penn Global Research Institutes fund structured research abroad with Penn faculty and local partners.",
+    "For politics and simulation, Penn offers specific named communities like Penn Model Congress, the UPMUNC secretariat ecosystem, and the Penn International Relations Undergraduate Student Association.",
+    "Penn Mock Trial, Penn Political Union, and the Government & Politics Association create a very dense extracurricular ecosystem for public argument and policy-minded students.",
+    "Perry World House is a huge differentiator, especially through the World House Student Fellows program for undergrads serious about global policy.",
+  ],
+  "University of Wisconsin-Madison": [
+    "UW–Madison's global infrastructure is anchored by International Academic Programs, so students can choose among semester, summer, exchange, and faculty-led experiences at flagship scale.",
+    "Wisconsin Model United Nations is one of the clearest named entry points for students who want diplomacy, negotiation, and conference-style work.",
+    "The Wisconsin Speech and Debate Society and the Mock Trial Team at UW–Madison add two very real tracks for students who love argumentation.",
+    "Wisconsin International Studies Major Association (WISMA) makes the international-relations side of campus feel more organized and visible instead of just academically theoretical.",
+  ],
+  "Vanderbilt University": [
+    "Vanderbilt's Global Education Office is a real selling point: roughly half of students study abroad, with 120+ programs in 40+ countries across semester, summer, and Maymester formats.",
+    "The Vanderbilt International Relations Association (VIRA) is the clearest named IR opportunity here, and it runs VUMUN.",
+    "Vanderbilt Mock Trial Organization is a concrete pre-law and advocacy path for students who want courtroom-style competition.",
+    "Vanderbilt Pre-Law Society adds another structured lane for students aiming at law, policy, and public leadership rather than just generic campus involvement.",
+  ],
+  "Vassar College": [
+    "Vassar's Office of International Programs is much more specific than a generic study abroad office: students can use the Global Learning Portal, institutional exchanges, Vassar-sponsored programs like Bologna, and Vassar-Wesleyan in Madrid.",
+    "The International Studies major is one of the strongest named opportunities here for students building an interdisciplinary path across politics, language, history, and sociology.",
+    "On the student-life side, Vassar International Students Association (VISA) is a real part of the global campus ecosystem rather than just a symbolic international club.",
+    "Vassar makes the most sense for students whose international profile will come from serious coursework, language study, exchange programs, and global community-building rather than from one giant preprofessional conference circuit.",
+  ],
+  "Washington and Lee University": [
+    "W&L's Center for International Education gives students concrete pathways like international partner programs with St Andrews, Mansfield College Oxford, and Blackfriars Hall Oxford.",
+    "The London Internship Program is one of the most specific opportunities on this list: it combines W&L coursework with an internship in London.",
+    "W&L Mock Trial is a real competitive organization for students interested in courtroom advocacy and pre-law training.",
+    "Mock Convention is a signature W&L tradition for students who like campaigns, political strategy, public persuasion, and experiential politics.",
+  ],
+  "Yale University": [
+    "Yale's international ecosystem goes beyond a normal study abroad office: students can pursue study abroad, independent research abroad, and paid internships abroad through Yale's advising infrastructure and the MacMillan Center/CIPE ecosystem.",
+    "The Yale International Relations Association (YIRA) is the clearest named opportunity here; it runs major conference and publication ecosystems including YMUN and other IR-focused initiatives.",
+    "The Yale Political Union, Yale Debate Association, and Yale Undergraduate Mock Trial Association make campus life exceptionally strong for public argument.",
+    "Yale is one of the rare places where global affairs is not just an academic interest but a full extracurricular universe.",
+  ],
+};
+
+
 function safe(value) {
   if (value === null || value === undefined) return "—";
   if (typeof value === "string") {
@@ -738,6 +1043,7 @@ function normalizeRecord(input) {
     majors: normalizeArray(raw.majors),
     academicProgramming: normalizeArray(raw.academicProgramming),
     highlights: normalizeArray(raw.highlights),
+    opportunities: normalizeArray(raw.opportunities),
     sourceLinks: normalizeSourceLinks(raw.sourceLinks),
     fieldEvidence: normalizeFieldEvidence(raw.fieldEvidence),
     subjectiveAnalysis: normalizeSubjectiveAnalysis(raw.subjectiveAnalysis),
@@ -1085,6 +1391,7 @@ function buildGenericRecord(profile) {
     majors: profile.majors,
     academicProgramming: profile.academicProgramming,
     highlights: profile.highlights,
+    opportunities: UNIVERSITY_OPPORTUNITIES[profile.universityName] || profile.opportunities || [],
     sourceMap: {
       acceptanceRateAll: "Embedded record",
       satRange: "Embedded record",
@@ -5063,6 +5370,24 @@ export default function UniversityIntelligenceDashboard() {
                   ))
                 ) : (
                   <span className="text-sm text-slate-500">No highlights returned yet.</span>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="mb-4 flex items-center gap-2">
+                <Icon symbol="🌍" className="text-base" />
+                <h2 className="text-xl font-semibold">Specific opportunities</h2>
+              </div>
+              <div className="space-y-3">
+                {(record.opportunities || []).length ? (
+                  record.opportunities.map((item, index) => (
+                    <div key={`${item}-${index}`} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700">
+                      <span className="mr-2 text-slate-400">•</span>{item}
+                    </div>
+                  ))
+                ) : (
+                  <span className="text-sm text-slate-500">No specific opportunities returned yet.</span>
                 )}
               </div>
             </div>
